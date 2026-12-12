@@ -134,3 +134,9 @@ my-rental-app/
 
 **Note:** This is an example structure. Adjust the folders and filenames to match your actual project.
 
+## Author
+
+Built by David Ogbonna as a practical project while learning React and modern frontend development.
+
+
+
