@@ -1,10 +1,28 @@
+import {useState} from "react";
+
+
+
 function RentalOptions() {
+    const [pickUpLocation, setPickUpLocation] = useState("");
+    const [dropOffLocation, setDropOffLocation] = useState("");
+    const [pickUpDate, setPickUpDate] = useState("");
+    const [dropOffDate, setDropOffDate] = useState("");
+    const [pickUpTime, setPickUpTime] = useState("");
+    const [dropOffTime, setDropOffTime] = useState("");
+
+    function handleSwap() {
+  setPickUpLocation(dropOffLocation);
+  setDropOffLocation(pickUpLocation);
+}
+
+    
+
     return (
         <div className="relative">
 
               {/* swap button */}
-
-            <button
+ <button
+    onClick={handleSwap}
     type="button"
     aria-label="Swap pick-up and drop-off"
     className=" md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 size-12 items-center justify-center rounded-xl bg-blue-600 text-white shadow-md pointer-cursor hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
@@ -40,11 +58,13 @@ function RentalOptions() {
                     <select 
                     name="pick-location" 
                     id="pick-location" 
+                    value={pickUpLocation}
+                    onChange={(event) => setPickUpLocation(event.target.value)}
                     className="p-2 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:outline-none sm:text-sm bg-white text-gray-800">
-                         <option value="" disabled selected hidden>Select your city</option>
-                        <option value="">PORT-HARCOURT</option>
-                        <option value="location1">LAGOS</option>
-                        <option value="location2">ABUJA</option>
+                         <option value="" disabled hidden>Select your city</option>
+                <option value="PORT-HARCOURT">PORT-HARCOURT</option>
+                <option value="LAGOS">LAGOS</option>
+                <option value="ABUJA">ABUJA</option>
                     </select>
                 </div>
 
@@ -55,10 +75,10 @@ function RentalOptions() {
                         Date
                     </label>
                     <input 
-                        type="text"
+                        type="date"
                         placeholder="Select your date"
-                        onFocus={(e) => (e.target.type = "date")}
-                        onBlur={(e) => { if (!e.target.value) e.target.type = "text"; }}
+                        value={pickUpDate}
+                        onChange={(event) => setPickUpDate(event.target.value)}
                         name="pick-date" 
                         id="pick-date" 
                         className="p-2 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:outline-none sm:text-sm bg-white text-gray-800 placeholder-gray-400"
@@ -73,10 +93,10 @@ function RentalOptions() {
                         Time
                     </label>
                     <input 
-                        type="text"
+                        type="time"
+                        value={pickUpTime}
+                        onChange={(event) => setPickUpTime(event.target.value)}
                         placeholder="Select your time"
-                        onFocus={(e) => (e.target.type = "time")}
-                        onBlur={(e) => { if (!e.target.value) e.target.type = "text"; }}
                         name="pick-time" 
                         id="pick-time" 
                         className="p-2 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:outline-none sm:text-sm bg-white text-gray-800 placeholder-gray-400"
@@ -114,12 +134,14 @@ function RentalOptions() {
                     <select 
                     name="drop-location" 
                     id="drop-location" 
+                    value={dropOffLocation}
+                    onChange={(event) => setDropOffLocation(event.target.value)}
                     className="p-2 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:outline-none sm:text-sm bg-white text-gray-800">
                         
-                         <option value="" disabled selected hidden>Select your city</option>
-                        <option value="">PORT-HARCOURT</option>
-                        <option value="location1">LAGOS</option>
-                        <option value="location2">ABUJA</option>
+                         <option value="" disabled hidden>Select your city</option>
+                      <option value="PORT-HARCOURT">PORT-HARCOURT</option>
+                      <option value="LAGOS">LAGOS</option>
+                    <option value="ABUJA">ABUJA</option>
                     </select>
                 </div>
 
@@ -130,10 +152,10 @@ function RentalOptions() {
                         Date
                     </label>
                     <input 
-                        type="text"
+                        type="date"
+                        value={dropOffDate}
+                        onChange={(event) => setDropOffDate(event.target.value)}
                         placeholder="Select your date"
-                        onFocus={(e) => (e.target.type = "date")}
-                        onBlur={(e) => { if (!e.target.value) e.target.type = "text"; }}
                         name="drop-date" 
                         id="drop-date" 
                         className="p-2 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:outline-none sm:text-sm bg-white text-gray-800 placeholder-gray-400"
@@ -148,10 +170,10 @@ function RentalOptions() {
                         Time
                     </label>
                     <input 
-                        type="text"
+                        type="time"
+                        value={dropOffTime}
+                        onChange={(event) => setDropOffTime(event.target.value)}
                         placeholder="Select your time"
-                        onFocus={(e) => (e.target.type = "time")}
-                        onBlur={(e) => { if (!e.target.value) e.target.type = "text"; }}
                         name="drop-time" 
                         id="drop-time" 
                         className="p-2 block w-full border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:outline-none sm:text-sm bg-white text-gray-800 placeholder-gray-400"

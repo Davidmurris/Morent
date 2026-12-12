@@ -6,7 +6,8 @@ function useFetch(url) {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        fetch(url)
+      const controller = new AbortController();
+        fetch(url, { signal: controller.signal })
   .then((response) => {
     if (!response.ok) {
       throw new Error("Failed to fetch data");
@@ -18,9 +19,17 @@ function useFetch(url) {
     setLoading(false);
   })
   .catch((error) => {
-    setError(error.message);
-    setLoading(false);
-  });
+  if (error.name === "AbortError") {
+    return;
+  }
+
+  setError(error.message);
+  setLoading(false);
+});
+
+return () => {
+  controller.abort();
+};
 
 }, [url]);
 

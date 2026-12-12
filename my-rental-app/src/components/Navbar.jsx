@@ -1,11 +1,14 @@
-function Navbar() { 
+import { Link } from "react-router-dom";
+
+function Navbar({searchTerm, setSearchTerm}) { 
+    
     return (
       <header className="bg-white border-b border-gray-200">
         <div className=" flex flex-col md:flex-row justify-between items-center px-4 md:px-12 py-6 gap-4 md:gap-0">
 
             {/* logo section */}
             <div className="nav-logo text-2xl font-bold text-blue-600">
-                <a href="">MORENT</a>
+                <Link to="/">MORENT</Link>
             </div>
 
 {/* search section */}
@@ -13,7 +16,10 @@ function Navbar() {
                 <span>🔍</span>
                 <input type="text" 
                 placeholder="Search something here"
-                className="outline-none flex-1 w-full bg-transparent"/>
+                aria-label="Search cars"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="outline-none flex-1 w-full bg-transparent focus:ring-2 focus:ring-blue-500"/>
 
             </div>
             {/* icon action area */}

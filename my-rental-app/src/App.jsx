@@ -1,36 +1,46 @@
-import './App.css'
-import Navbar from './components/Navbar';
-import FeaturedCars from './components/FeaturedCars';
-import RentalOptions from './components/RentalOptions';
-import PopularCars from './components/PopularCars';
-import Recommended from './components/Recommended';
-import Footer from './components/Footer';
-import { useEffect, useState} from 'react';
+import Navbar from "./components/Navbar";
+import FeaturedCars from "./components/FeaturedCars";
+import RentalOptions from "./components/RentalOptions";
+import PopularCars from "./components/PopularCars";
+import Recommended from "./components/Recommended";
+import Footer from "./components/Footer";
+import { Routes, Route } from "react-router-dom";
+import RentalSummary from "./pages/RentalSummary";
+import AllPopularCars from "./pages/AllPopularCars";
+import { useState } from "react";
 
 function App() {
-  useEffect(() => {
-    document.title = "MORENT | Car Rental";
-  } , []);
-
-  const [count, setCount] = useState(0);
-
- 
+  const [searchTerm, setSearchTerm] = useState("");
 
   return (
-    <div className="w-full min-w-0 overflow-x-hidden">
-      <Navbar />
-      <FeaturedCars />
-      <RentalOptions />
-      <PopularCars />
-      <Recommended />
-      <Footer />
-      
-    </div>
-     
-    
-      
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <div className="w-full min-w-0 overflow-x-hidden">
+            <Navbar
+            searchTerm= {searchTerm}
+            setSearchTerm= {setSearchTerm}
+             />
+            <FeaturedCars />
+            <RentalOptions />
+            <PopularCars searchTerm={searchTerm} />
+            <Recommended searchTerm={searchTerm} />
+            <Footer />
+          </div>
+        }
+      />
 
-  )
+      <Route
+        path="/rental-summary"
+        element={<RentalSummary />}
+      />
+      <Route
+        path="/all-popular-cars"
+        element={<AllPopularCars />}
+      />
+    </Routes>
+  );
 }
 
-export default App
+export default App;

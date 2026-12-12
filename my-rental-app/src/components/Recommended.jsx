@@ -1,11 +1,13 @@
 import CarCard from "./CarCard";
 import { useState } from "react";
-import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
 
-function Recommended() {
-  const { data: cars, loading, error } = useFetch(
-  "http://localhost:3000/cars"
+function Recommended({searchTerm}) {
+  const navigate = useNavigate();
+  const [visibleCars, setVisibleCars]= useState(4)
+ const { data: cars, loading, error } = useFetch(
+  `${import.meta.env.VITE_API_URL}/cars`
 );
 
   
@@ -18,17 +20,26 @@ function Recommended() {
     return <p>{error}</p>
   }
 
-  function handleRent(){
-    console.log('Car rental button clicked!');
-  }
+  const filteredCars = cars.filter((car) =>
+  car.name.toLowerCase().includes(searchTerm.toLowerCase())
+);
+
+  function handleRent(car) {
+  navigate("/rental-summary", {
+    state: { selectedCar: car }
+  });
+}
+
+
+  
 
    
 
-            const carsElements = cars.map((car, index) => {
+          const carsElements = filteredCars.slice(0, visibleCars).map((car, index) => {
               return (
                 <CarCard 
-                  onRent={handleRent}
-                  key={index}
+                  onRent={() => handleRent(car)}
+                  key={car.id}
                   name={car.name}
                   price={car.price}
                   category={car.category}
@@ -44,35 +55,18 @@ function Recommended() {
     
     return (
         <section className="popular-cars grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 p-4 md:p-6 max-w-7xl mx-auto ">
+
             {/* popular car header */}
             <div className="flex justify-between items-center col-span-full">
             <h2 className="text-sm font-medium text-slate-400">Recommendation car</h2>
             </div>
 
-            
-           
-
-           
-            {carsElements}
-            {/* Recommended car cards */}
-           
-            {/* Recommended car cards */}
-
-           
-
-            {/* Recommended car cards */}
-           
-           
-
-             {/* recommendation car cards */}
+                      {carsElements}
 
             
-            {/* Recommended car cards */}
-          
            
-            {/* Recommended car cards */}
 
-           
+        
            
 
 
@@ -82,6 +76,7 @@ function Recommended() {
 <div className="relative flex justify-center items-center mt-8 mb-4 col-span-full">
 
   <button
+    onClick={() => setVisibleCars(visibleCars + 4)}
     type="button"
     className="bg-blue-500 hover:bg-blue-700 text-white px-5 py-2 rounded-md text-sm cursor-pointer "
   >
